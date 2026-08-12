@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Phishing Awareness</title>
+  <!-- Mobile viewport for responsive scaling -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 5%;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    h1 {
+      color: #b22222;
+      font-size: 1.8em;
+      line-height: 1.2;
+    }
+    h2 {
+      color: #2e8b57;
+      font-size: 1.4em;
+      margin-top: 1.2em;
+    }
+    .warning {
+      background-color: #ffe4e1;
+      padding: 10px;
+      border: 1px solid #b22222;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+    ul {
+      margin-left: 1.2em;
+    }
+    img {
+      max-width: 100%;
+      height: auto; /* scales images fluidly */
+      border: 1px solid #ccc;
+      padding: 5px;
+      margin: 10px 0;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #555;
+      text-align: center;
+    }
+    .quiz {
+      margin-top: 40px;
+      padding: 5%;
+      background-color: #eef;
+      border: 1px solid #99c;
+      border-radius: 6px;
+    }
+    .quiz h2 {
+      color: #000080;
+      font-size: 1.3em;
+    }
+    .question {
+      margin-bottom: 15px;
+    }
+    .question button {
+      margin: 5px;
+      padding: 10px 14px;
+      cursor: pointer;
+      width: 100%; /* buttons scale to screen width */
+      max-width: 300px;
+      display: block;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Small screen adjustments */
+    @media (max-width: 600px) {
+      body {
+        margin: 3%;
+        font-size: 0.95em;
+      }
+      h1 {
+        font-size: 1.5em;
+      }
+      h2 {
+        font-size: 1.2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Beware of Phishing Attacks</h1>
+  <p>Phishing is a type of cybercrime where attackers trick you into revealing sensitive information such as passwords, credit card numbers, or personal details.</p>
+
+  <h2>Common Signs of Phishing</h2>
+  <ul>
+    <li>Emails or messages with urgent language like “Act Now!” or “Your account will be closed.”</li>
+    <li>Suspicious links or attachments.</li>
+    <li>Sender addresses that look unusual or slightly misspelled.</li>
+    <li>Requests for personal or financial information.</li>
+  </ul>
+
+  <div class="warning">
+    <strong>Tip:</strong> Always hover over links before clicking to check the actual URL.
+  </div>
+
+  <h2>How to Protect Yourself</h2>
+  <ul>
+    <li>Do not click on suspicious links or download unknown attachments.</li>
+    <li>Verify the sender’s email address carefully.</li>
+    <li>Use multi-factor authentication on your accounts.</li>
+    <li>Keep your software and antivirus updated.</li>
+    <li>Report phishing attempts to your email provider or IT department.</li>
+  </ul>
+
+  <!-- Interactive Quiz Section -->
+  <div class="quiz">
+    <h2>Test Your Knowledge: Phishing Quiz</h2>
+
+    <div class="question">
+      <p>1. You receive an email saying: “Your account will be closed unless you click this link immediately.” What should you do?</p>
+      <button onclick="checkAnswer(1, 'A')">A. Click the link quickly</button>
+      <button onclick="checkAnswer(1, 'B')">B. Ignore or report the email</button>
+      <div id="result1" class="result"></div>
+    </div>
+
+    <div class="question">
+      <p>2. A text message asks you to confirm your bank details by replying. Is this legitimate?</p>
+      <button onclick="checkAnswer(2, 'A')">A. Yes, banks often ask this</button>
+      <button onclick="checkAnswer(2, 'B')">B. No, it’s a phishing attempt</button>
+      <div id="result2" class="result"></div>
+    </div>
+
+    <div class="question">
+      <p>3. What is the safest way to verify if an email is real?</p>
+      <button onclick="checkAnswer(3, 'A')">A. Call or visit the official website directly</button>
+      <button onclick="checkAnswer(3, 'B')">B. Reply to the suspicious email</button>
+      <div id="result3" class="result"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Stay alert online — protecting your information starts with awareness.</p>
+  </footer>
+
+  <script>
+    function checkAnswer(question, answer) {
+      let correctAnswers = {
+        1: 'B',
+        2: 'B',
+        3: 'A'
+      };
+      let resultDiv = document.getElementById('result' + question);
+      if (answer === correctAnswers[question]) {
+        resultDiv.textContent = "✅ Correct!";
+        resultDiv.style.color = "green";
+      } else {
+        resultDiv.textContent = "❌ Incorrect. Be cautious!";
+        resultDiv.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
